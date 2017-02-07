@@ -1,6 +1,4 @@
 Welcome to the KIKAN_Course_MATH wiki!
-
-Welcome to the KIKAN_Course_MATH wiki!
 # 基幹講座　数学
 
 ## 仕様
