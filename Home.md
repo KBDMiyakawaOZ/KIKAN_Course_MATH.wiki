@@ -129,31 +129,25 @@ otfパッケージを使うときには必ず指定する．本シリーズで�
 \end{演習問題}
 ```
 
-#### 備忘録
-> 各環境のカウンタは，「系」のみ「定理」に付随する以外は原則として独立．
-> このカウンタの共有，独立設定はLaTeXの　``\newtheorem`` の設定を流用することにした．
-
-```tex
-%% いったん\newtheoremで定義しておく．
-\newtheorem{定理}{定理}[chapter]
-\newtheorem{系}[定理]{系}
-\newtheorem{命題}{系}[chapter]
-\newtheorem{補題}{補題}[chapter]
-\newtheorem{定義}{定義}[chapter]
-\newtheorem{問}{問}[chapter]
-
-%% 環境を再定義してカウンタ依存関係のみを流用する．
-\def\SetThm#1#2{%
-\renewenvironment{#1}[1][\relax]{%
-               \def\KBop@name{{\bfseries ##1}}\refstepcounter{#2}%
-			   \begin{Screen}
-                       \textbf{#1\csname the#2\endcsname}\hskip1zw\KBop@name\par}
-                {\end{Screen}}%
-				}
-\SetThm{命題}{命題}
-\SetThm{系}{定理}
-\SetThm{定理}{定理}
-\SetThm{補題}{補題}
-\SetThm{定義}{定義}
-\SetThm{問}{問}
+# 備忘録
+## カウンタ
+%% 定理
+```
+\newcounter{theoremCNT}[chapter]
+\renewcommand{\thetheoremCNT}{\thechapter--\arabic{theoremCNT}}
+```
+%% 系a 用の定理カウンタ
+```
+\newcounter{theoremCNTa}[chapter]
+\renewcommand{\thetheoremCNTa}{\thechapter--\arabic{theoremCNTa}}
+```
+%% 定義
+```
+\newcounter{definitionCNT}[chapter]
+\renewcommand{\thedefinitionCNT}{\thechapter--\arabic{definitionCNT}}
+```
+%% 問
+```
+\newcounter{problemCNT}[chapter]
+\renewcommand{\theproblemCNT}{\thechapter--\arabic{problemCNT}}
 ```
