@@ -80,6 +80,13 @@ otfパッケージを使うときには必ず指定する．本シリーズで�
 
 > 下記** [title]** はタイトルが必要な場合のオプション（省略可能）
 
+
+**定理**
+```tex
+\begin{定理}{LABEL_theo1}[title]
+\end{定理}
+```
+
 **命題**
 ```tex
 \begin{命題}[title]
@@ -88,21 +95,16 @@ otfパッケージを使うときには必ず指定する．本シリーズで�
 
 **系**
 ```tex
-\begin{系}[title]
+\begin{系}{LABEL_theo1}[title]
 \end{系}
 ```
 
 **系（枝番）**
 ```tex
-\begin{系*}%% 定理番号a
+\begin{系*}{a}{LABEL_theo1}[title]%% 定理番号a
 \end{系*}
-\begin{系*}%% 定理番号b
+\begin{系*}{b}{LABEL_theo1}[title]%% 定理番号b
 \end{系*}
-```
-**定理**
-```tex
-\begin{定理}[title]
-\end{定理}
 ```
 
 **補題**
@@ -130,24 +132,20 @@ otfパッケージを使うときには必ず指定する．本シリーズで�
 ```
 
 # 備忘録
-## カウンタ
-%% 定理
-```
-\newcounter{theoremCNT}[chapter]
-\renewcommand{\thetheoremCNT}{\thechapter--\arabic{theoremCNT}}
-```
-%% 系a 用の定理カウンタ
-```
-\newcounter{theoremCNTa}[chapter]
-\renewcommand{\thetheoremCNTa}{\thechapter--\arabic{theoremCNTa}}
-```
-%% 定義
-```
-\newcounter{definitionCNT}[chapter]
-\renewcommand{\thedefinitionCNT}{\thechapter--\arabic{definitionCNT}}
-```
-%% 問
-```
-\newcounter{problemCNT}[chapter]
-\renewcommand{\theproblemCNT}{\thechapter--\arabic{problemCNT}}
+%% macrocode
+```tex
+\NewDocumentEnvironment{定理}{ m o }{\refstepcounter{theoremCNT}%
+\label{#1}%
+\IfValueTF{#2}{\def\KBop@name{{\bfseries #2}}}{\def\KBop@name{}}%
+\begin{Screen}\textbf{定理\thetheoremCNT}\hskip1zw\KBop@name\par
+}{\end{Screen}}
+
+\NewDocumentEnvironment{系}{ m o }{%
+\IfValueTF{#2}{\def\KBop@name{{\bfseries #2}}}{\def\KBop@name{}}%
+\begin{Screen}\textbf{系\ref{#1}}\hskip1zw\KBop@name\par}
+{\end{Screen}}
+\NewDocumentEnvironment{系*}{ m m o }{%
+\IfValueTF{#3}{\def\KBop@name{{\bfseries #3}}}{\def\KBop@name{}}%
+\begin{Screen}\textbf{系\ref{#2}#1}\hskip1zw\KBop@name\par}
+{\end{Screen}}
 ```
