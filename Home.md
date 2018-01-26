@@ -43,6 +43,7 @@ Welcome to the KIKAN_Course_MATH wiki!
 * ``DefaultLayout``：デフォルト（本文13Q／行送り24H／天地28行／左右35倍）
 * `[VDN]`：ページ減少用．（未定義）
 * `[VUP]`：ページ増加用（本文13.5Q／行送り24.5H／天地26行／左右31倍）
+* `[tempgrid]`：「微分積分」でつかった体裁．デフォルトから+1倍，+1行．柱と本文のアキを4mm詰める．天地左右中央．
  
 詳細は **仕様** を参照
 * `[dvipdfmx]` ★必須：出力Driverにdvipdfmxを指定する． 
@@ -51,7 +52,6 @@ Welcome to the KIKAN_Course_MATH wiki!
 * `[useotf]` ★必須：
 otfパッケージを使うときには必ず指定する．本シリーズではotfパッケージがデフォルトなので必須．
 * `[uplatex]`オプション★任意：処理にuplatexを使うときに指定する．（必要に応じて指定）
-
 
 ## プリアンブル例
 ```tex
